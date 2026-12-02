@@ -1,0 +1,13 @@
+# BGP Sentinel watch policy.
+# List the prefixes you own and the ASNs allowed to originate them.
+flap_window_seconds: 900   # 15 min churn window
+flap_threshold: 6          # announce+withdraw events in the window = flap
+rpki: true                 # validate every announcement against the VRP table
+
+prefixes:
+  - prefix: 203.0.113.0/24          # documentation range (TEST-NET-3): replace with yours
+    expected_origins: [64496]
+    description: "edge prefix, site A"
+  - prefix: 192.0.2.0/24            # documentation range (TEST-NET-1)
+    expected_origins: [64497]
+    description: "edge prefix, site B"

@@ -1,0 +1,31 @@
+# Prometheus alert rules for the bgp-sentinel textfile metrics.
+# Load metrics.prom with node_exporter's --collector.textfile.directory.
+groups:
+  - name: bgp-sentinel
+    rules:
+      - alert: BgpHijackSuspected
+        expr: increase(bgpsentinel_events_total{type=~"origin_change|more_specific"}[15m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Possible BGP hijack detected"
+          description: "A watched prefix changed origin or a foreign more-specific appeared."
+
+      - alert: BgpRoaInvalid
+        expr: increase(bgpsentinel_roa_invalid_total[15m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "RPKI-invalid announcement seen"
+          description: "An announcement failed RPKI origin validation against the VRP table."
+
+      - alert: BgpPrefixFlapping
+        expr: increase(bgpsentinel_events_total{type="flap"}[30m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "BGP prefix flapping"
+          description: "A prefix crossed the announce/withdraw churn threshold."

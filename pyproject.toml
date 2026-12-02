@@ -1,0 +1,31 @@
+[project]
+name = "bgp-sentinel"
+version = "0.1.0"
+description = "BGP monitoring: hijack and more-specific detection, RPKI ROA validation, flap tracking, Prometheus metrics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zakaria Bzioui" }]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+live = ["websocket-client>=1.7"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+bgpsentinel = "bgpsentinel.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
